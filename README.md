@@ -1,12 +1,12 @@
-# 📍 Smart Attendance & GPS Field Workforce Tracking System
+# Smart Attendance & GPS Field Workforce Tracking System
 
 A complete enterprise attendance, live GPS tracking, selfie verification, and automated payroll management solution built for field employees. The system connects a **Native Android Mobile App** with an **ASP.NET Core REST API**, an **ASP.NET Core MVC Web Portal (Admin & HR)**, and a **Microsoft SQL Server** database.
 
 ---
 
-## ✨ Key Features
+## Key Features
 
-### 📱 Android Field Employee App (Kotlin)
+### Android Field Employee App (Kotlin)
 - **Secure Role-Based Login:** Employees sign in using company-issued Employee ID and password (no public sign-up).
 - **Photo + GPS Attendance (`Login` & `Logout`):** Captures a live camera selfie along with exact GPS coordinates to mark shift start and end.
 - **Automated 5-Minute Background GPS Tracking:** Continuously logs employee location every 5 minutes during an active shift using a Foreground Service and AlarmManager.
@@ -48,7 +48,7 @@ Gps_tracking_smarthiring/
 
 ---
 
-## 🚀 Getting Started (Local Setup)
+## Getting Started (Local Setup)
 
 ### 1. Database Setup (SQL Server)
 1. Open **SQL Server Management Studio (SSMS)**.
@@ -78,7 +78,7 @@ dotnet run
 
 ---
 
-## 🔐 Demo Credentials
+## Demo Credentials
 
 | Role | Portal | Username / ID | Password |
 | :--- | :--- | :--- | :--- |
