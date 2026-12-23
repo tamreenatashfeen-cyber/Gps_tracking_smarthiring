@@ -1,0 +1,50 @@
+@model SmartAttendance.Web.Models.AttendanceImagesViewModel
+@{
+    ViewData["Title"] = "Attendance Images";
+}
+<h3 class="mb-3">Attendance Captured Photos</h3>
+<form method="get" class="row g-3 mb-4">
+    <div class="col-md-4">
+        <input type="text" name="employeeId" value="@ViewBag.EmployeeId" class="form-control" placeholder="Employee ID (e.g. EMP-1001)" required />
+    </div>
+    <div class="col-md-4">
+        <input type="date" name="date" value="@ViewBag.Date" class="form-control" required />
+    </div>
+    <div class="col-md-4">
+        <button type="submit" class="btn btn-primary">View Images</button>
+    </div>
+</form>
+
+@if (ViewBag.Error != null)
+{
+    <div class="alert alert-danger">@ViewBag.Error</div>
+}
+
+@if (Model != null)
+{
+    <h5>@Model.EmployeeName (@Model.EmployeeId) — @Model.Date</h5>
+    @if (Model.Captures.Count == 0)
+    {
+        <div class="alert alert-info">No captured images found for this date.</div>
+    }
+    else
+    {
+        <div class="row mt-3">
+            @foreach (var img in Model.Captures)
+            {
+                <div class="col-md-5 mb-4">
+                    <div class="card shadow-sm">
+                        <div class="card-header bg-dark text-white">
+                            <strong>@img.CaptureType</strong> — @img.CapturedAt.ToString("HH:mm:ss") UTC
+                        </div>
+                        <img src="@Url.Action("ImageProxy", "Reports", new { captureId = img.CaptureId })" class="card-img-top" style="max-height: 350px; object-fit: cover;" alt="@img.CaptureType Photo" />
+                        <div class="card-body">
+                            <p class="mb-2"><strong>Coordinates:</strong> @img.Latitude, @img.Longitude</p>
+                            <a href="https://google.com/maps?q=@img.Latitude,@img.Longitude" target="_blank" class="btn btn-sm btn-outline-primary">Open in Map</a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+}

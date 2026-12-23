@@ -1,0 +1,157 @@
+@model SmartAttendance.Web.Models.LoginViewModel
+@{
+    ViewData["Title"] = "Portal Login";
+    var selectedRole = ViewBag.SelectedRole as string ?? "ADMIN";
+}
+<style>
+    body {
+        background: linear-gradient(135deg, #eff6ff 0%, #f8fafc 50%, #e0f2fe 100%);
+    }
+    .login-card {
+        border-radius: 22px;
+        border: 1px solid rgba(255, 255, 255, 0.9);
+        background: linear-gradient(180deg, rgba(224, 242, 254, 0.55) 0%, #ffffff 32%, #ffffff 85%, rgba(224, 242, 254, 0.45) 100%);
+        box-shadow: 0 20px 40px rgba(15, 23, 42, 0.08);
+    }
+    .logo-badge {
+        width: 58px;
+        height: 58px;
+        border-radius: 15px;
+        background: rgba(37, 99, 235, 0.08);
+        border: 1px solid rgba(37, 99, 235, 0.25);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+    .role-pill-group {
+        display: flex;
+        background-color: #f1f5f9;
+        padding: 4px;
+        border-radius: 12px;
+        border: 1px solid #e2e8f0;
+    }
+    .role-pill {
+        flex: 1;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        padding: 0.55rem 0.75rem;
+        border-radius: 9px;
+        font-size: 0.86rem;
+        font-weight: 600;
+        cursor: pointer;
+        color: #475569;
+        transition: all 0.2s ease;
+        border: none;
+        background: transparent;
+    }
+    .role-pill.active {
+        background-color: #0f172a;
+        color: #ffffff;
+        box-shadow: 0 2px 8px rgba(15, 23, 42, 0.2);
+    }
+    .eye-btn {
+        border-color: #cbd5e1;
+        background-color: #ffffff;
+        color: #475569;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0 12px;
+    }
+    .eye-btn:hover {
+        background-color: #f8fafc;
+        color: #0f172a;
+    }
+</style>
+
+<div class="row justify-content-center align-items-center" style="min-height: 94vh;">
+    <div class="col-md-5 col-lg-4">
+        <div class="card login-card p-4">
+            <div class="card-body">
+                <div class="text-center mb-4">
+                    <div class="logo-badge mb-3">
+                        <svg width="30" height="30" viewBox="0 0 24 24" fill="none">
+                            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" fill="#2563eb"/>
+                            <circle cx="12" cy="9" r="3" fill="#ffffff"/>
+                        </svg>
+                    </div>
+                    <h4 class="fw-bold mb-1" style="color: #0f172a;">Smart<span style="color:#2563eb;">Attendance</span></h4>
+                    <p class="text-muted small mb-0">Workforce & GPS Suite</p>
+                </div>
+
+                <!-- Segmented Role Toggle with Vector Icons -->
+                <div class="role-pill-group mb-4">
+                    <button type="button" id="btnRoleAdmin"
+                            class="role-pill @(selectedRole == "ADMIN" ? "active" : "")"
+                            onclick="selectRole('ADMIN')">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                        </svg>
+                        <span>Admin Portal</span>
+                    </button>
+                    <button type="button" id="btnRoleHr"
+                            class="role-pill @(selectedRole == "HR" ? "active" : "")"
+                            onclick="selectRole('HR')">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                        </svg>
+                        <span>HR Portal</span>
+                    </button>
+                </div>
+
+                @if (ViewBag.Error != null)
+                {
+                    <div class="alert alert-danger py-2 small rounded-3">@ViewBag.Error</div>
+                }
+
+                <form asp-action="Login" method="post">
+                    <input type="hidden" name="SelectedRole" id="selectedRoleInput" value="@selectedRole" />
+
+                    <div class="mb-3">
+                        <label asp-for="Username" class="form-label fw-semibold small text-secondary">Username</label>
+                        <input asp-for="Username" id="usernameInput" class="form-control" placeholder="e.g. admin01" />
+                        <span asp-validation-for="Username" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-4">
+                        <label asp-for="Password" class="form-label fw-semibold small text-secondary">Password</label>
+                        <div class="input-group">
+                            <input asp-for="Password" id="passwordInput" class="form-control" placeholder="••••••••" />
+                            <button type="button" class="btn eye-btn" onclick="togglePassword()" title="Toggle Password">
+                                <svg id="eyeIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
+                                </svg>
+                            </button>
+                        </div>
+                        <span asp-validation-for="Password" class="text-danger small"></span>
+                    </div>
+
+                    <button type="submit" id="submitBtn" class="btn btn-primary w-100 py-2 fw-semibold">
+                        @(selectedRole == "ADMIN" ? "Sign In as Admin →" : "Sign In as HR →")
+                    </button>
+                </form>
+
+                <div class="text-center mt-4 pt-2 border-top">
+                    <span class="text-muted" style="font-size: 0.75rem;">Authorized Access Only • GPS Verified System</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function selectRole(role) {
+        document.getElementById('selectedRoleInput').value = role;
+        document.getElementById('btnRoleAdmin').classList.toggle('active', role === 'ADMIN');
+        document.getElementById('btnRoleHr').classList.toggle('active', role === 'HR');
+        document.getElementById('usernameInput').placeholder = role === 'ADMIN' ? 'e.g. admin01' : 'e.g. hr01';
+        document.getElementById('submitBtn').innerText = role === 'ADMIN' ? 'Sign In as Admin →' : 'Sign In as HR →';
+    }
+
+    function togglePassword() {
+        const pwd = document.getElementById('passwordInput');
+        pwd.type = pwd.type === 'password' ? 'text' : 'password';
+    }
+</script>

@@ -1,0 +1,19 @@
+# .NET build & user files
+bin/
+obj/
+.vs/
+*.user
+*.suo
+
+# Captured employee selfies (privacy & storage)
+Api/Storage/
+
+# Android Studio build & local files
+.gradle/
+build/
+**/build/
+local.properties
+.idea/
+*.iml
+captures/
+.cxx/

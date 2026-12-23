@@ -1,0 +1,39 @@
+@model List<SmartAttendance.Web.Models.EmployeeListItem>
+@{
+    ViewData["Title"] = "Employees";
+}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h3>Registered Employees</h3>
+    <a asp-action="Create" class="btn btn-primary">+ Add Employee</a>
+</div>
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">@TempData["Success"]</div>
+}
+<table class="table table-bordered table-striped">
+    <thead class="table-dark">
+        <tr>
+            <th>Employee ID</th>
+            <th>Name</th>
+            <th>Father Name</th>
+            <th>CNIC</th>
+            <th>Phone</th>
+            <th>Job Title</th>
+            <th>Monthly Salary</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var emp in Model)
+        {
+            <tr>
+                <td>@emp.EmployeeId</td>
+                <td>@emp.Name</td>
+                <td>@emp.FatherName</td>
+                <td>@emp.CNIC</td>
+                <td>@emp.Phone</td>
+                <td>@emp.JobTitle</td>
+                <td>@emp.MonthlySalary.ToString("N2")</td>
+            </tr>
+        }
+    </tbody>
+</table>

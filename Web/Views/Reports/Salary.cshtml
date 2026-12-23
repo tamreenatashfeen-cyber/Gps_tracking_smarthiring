@@ -1,0 +1,41 @@
+@model SmartAttendance.Web.Models.SalaryReportViewModel
+@{
+    ViewData["Title"] = "Check Salary";
+}
+<h3 class="mb-3">Employee Salary Calculation</h3>
+<form method="get" class="row g-3 mb-4">
+    <div class="col-md-4">
+        <input type="text" name="employeeId" value="@ViewBag.EmployeeId" class="form-control" placeholder="Employee ID (e.g. EMP-1001)" required />
+    </div>
+    <div class="col-md-3">
+        <input type="number" name="year" value="@ViewBag.Year" class="form-control" min="2020" max="2035" required />
+    </div>
+    <div class="col-md-3">
+        <input type="number" name="month" value="@ViewBag.Month" class="form-control" min="1" max="12" required />
+    </div>
+    <div class="col-md-2">
+        <button type="submit" class="btn btn-primary w-100">Calculate</button>
+    </div>
+</form>
+
+@if (ViewBag.Error != null)
+{
+    <div class="alert alert-danger">@ViewBag.Error</div>
+}
+
+@if (Model != null)
+{
+    <div class="card shadow-sm col-md-6">
+        <div class="card-header bg-dark text-white">
+            <h5 class="mb-0">@Model.EmployeeName (@Model.EmployeeId) — @Model.JobTitle</h5>
+        </div>
+        <div class="card-body">
+            <p><strong>Month / Year:</strong> @Model.Month / @Model.Year</p>
+            <p><strong>Base Monthly Salary:</strong> PKR @Model.MonthlySalary.ToString("N2")</p>
+            <p><strong>Total Days in Month:</strong> @Model.TotalDaysInMonth</p>
+            <p><strong>Distinct Present Days:</strong> @Model.PresentDays</p>
+            <hr />
+            <h4 class="text-success">Calculated Salary: PKR @Model.CalculatedSalary.ToString("N2")</h4>
+        </div>
+    </div>
+}

@@ -1,0 +1,71 @@
+﻿@* FILE: Web/Views/Home/Index.cshtml — REPLACE ENTIRE FILE *@
+@using Microsoft.AspNetCore.Http
+@inject IHttpContextAccessor HttpContextAccessor
+@{
+    ViewData["Title"] = "Dashboard";
+    var role = HttpContextAccessor.HttpContext?.Session.GetString("UserRole");
+    var fullName = HttpContextAccessor.HttpContext?.Session.GetString("FullName");
+}
+
+<div class="card border-0 p-4 mb-4 text-white" style="background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);">
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+        <div>
+            <span class="badge mb-2" style="background-color: rgba(56, 189, 248, 0.2); color: #38bdf8;">@role WORKSPACE</span>
+            <h3 class="fw-bold mb-1">Welcome back, @fullName</h3>
+            <p class="mb-0 small" style="color: #cbd5e1;">Monitor field employee GPS logs, verified login/logout selfies, attendance sheets, and monthly payroll.</p>
+        </div>
+        @if (role == "ADMIN")
+        {
+            <a asp-controller="Employees" asp-action="Create" class="btn btn-info fw-semibold px-4">+ Register Employee</a>
+        }
+    </div>
+</div>
+
+<div class="row g-4">
+    @if (role == "ADMIN")
+    {
+        <div class="col-md-4">
+            <div class="card h-100 p-4">
+                <div class="mb-2 fs-4">👥</div>
+                <h5 class="fw-bold">Employee Directory</h5>
+                <p class="text-muted small">View and manage registered field staff, designations, and monthly salaries.</p>
+                <a asp-controller="Employees" asp-action="Index" class="btn btn-outline-primary btn-sm mt-auto">Open Directory →</a>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100 p-4">
+                <div class="mb-2 fs-4">📍</div>
+                <h5 class="fw-bold">Live GPS Tracking</h5>
+                <p class="text-muted small">Inspect 5-minute GPS coordinate trails and open exact pins on Google Maps.</p>
+                <a asp-controller="Reports" asp-action="Location" class="btn btn-outline-primary btn-sm mt-auto">Track Location →</a>
+            </div>
+        </div>
+    }
+
+    <div class="col-md-4">
+        <div class="card h-100 p-4">
+            <div class="mb-2 fs-4">📸</div>
+            <h5 class="fw-bold">Captured Selfies</h5>
+            <p class="text-muted small">Verify timestamped login and logout photos with embedded GPS coordinates.</p>
+            <a asp-controller="Reports" asp-action="Images" class="btn btn-outline-primary btn-sm mt-auto">View Photos →</a>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card h-100 p-4">
+            <div class="mb-2 fs-4">📅</div>
+            <h5 class="fw-bold">Monthly Attendance</h5>
+            <p class="text-muted small">Review day-by-day Present and Absent records for any employee and month.</p>
+            <a asp-controller="Reports" asp-action="Attendance" class="btn btn-outline-primary btn-sm mt-auto">View Sheet →</a>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card h-100 p-4">
+            <div class="mb-2 fs-4">💰</div>
+            <h5 class="fw-bold">Payroll Calculator</h5>
+            <p class="text-muted small">Compute payable monthly salary automatically from distinct present days.</p>
+            <a asp-controller="Reports" asp-action="Salary" class="btn btn-outline-primary btn-sm mt-auto">Calculate Salary →</a>
+        </div>
+    </div>
+</div>

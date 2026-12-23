@@ -1,0 +1,54 @@
+@model SmartAttendance.Web.Models.MonthlyAttendanceViewModel
+@{
+    ViewData["Title"] = "View Attendance";
+}
+<h3 class="mb-3">Monthly Attendance Sheet</h3>
+<form method="get" class="row g-3 mb-4">
+    <div class="col-md-4">
+        <input type="text" name="employeeId" value="@ViewBag.EmployeeId" class="form-control" placeholder="Employee ID (e.g. EMP-1001)" required />
+    </div>
+    <div class="col-md-3">
+        <input type="number" name="year" value="@ViewBag.Year" class="form-control" min="2020" max="2035" required />
+    </div>
+    <div class="col-md-3">
+        <input type="number" name="month" value="@ViewBag.Month" class="form-control" min="1" max="12" required />
+    </div>
+    <div class="col-md-2">
+        <button type="submit" class="btn btn-primary w-100">View</button>
+    </div>
+</form>
+
+@if (ViewBag.Error != null)
+{
+    <div class="alert alert-danger">@ViewBag.Error</div>
+}
+
+@if (Model != null)
+{
+    <div class="alert alert-secondary">
+        <strong>@Model.EmployeeName (@Model.EmployeeId)</strong> | Present: <strong>@Model.PresentDays</strong> / @Model.TotalDays | Absent: <strong>@Model.AbsentDays</strong>
+    </div>
+    <table class="table table-bordered table-sm">
+        <thead class="table-dark">
+            <tr>
+                <th>Date</th>
+                <th>Status</th>
+                <th>Login Time (UTC)</th>
+                <th>Logout Time (UTC)</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var d in Model.Days)
+            {
+                <tr>
+                    <td>@d.Date</td>
+                    <td>
+                        <span class="badge @(d.Status == "Present" ? "bg-success" : "bg-danger")">@d.Status</span>
+                    </td>
+                    <td>@(d.LoginTime?.ToString("HH:mm:ss") ?? "-")</td>
+                    <td>@(d.LogoutTime?.ToString("HH:mm:ss") ?? "-")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

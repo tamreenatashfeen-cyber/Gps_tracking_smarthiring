@@ -1,0 +1,67 @@
+@model SmartAttendance.Web.Models.EmployeeLocationViewModel
+@{
+    ViewData["Title"] = "Employee Location";
+}
+<h3 class="mb-3">Employee GPS Location Tracking</h3>
+<form method="get" class="row g-3 mb-4">
+    <div class="col-md-4">
+        <input type="text" name="employeeId" value="@ViewBag.EmployeeId" class="form-control" placeholder="Employee ID (e.g. EMP-1001)" required />
+    </div>
+    <div class="col-md-4">
+        <input type="date" name="date" value="@ViewBag.Date" class="form-control" required />
+    </div>
+    <div class="col-md-4">
+        <button type="submit" class="btn btn-primary">Search Location</button>
+    </div>
+</form>
+
+@if (ViewBag.Error != null)
+{
+    <div class="alert alert-danger">@ViewBag.Error</div>
+}
+
+@if (Model != null)
+{
+    <h5>@Model.EmployeeName (@Model.EmployeeId) — @Model.Date</h5>
+    @if (Model.Logs.Count == 0)
+    {
+        <div class="alert alert-info">No GPS logs recorded for this date.</div>
+    }
+    else
+    {
+        <table class="table table-bordered table-striped mt-3">
+            <thead class="table-dark">
+                <tr>
+                    <th>Time (UTC)</th>
+                    <th>GPS Status</th>
+                    <th>Latitude</th>
+                    <th>Longitude</th>
+                    <th>Map</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var log in Model.Logs)
+                {
+                    <tr>
+                        <td>@log.RecordedAt.ToString("HH:mm:ss")</td>
+                        <td>
+                            <span class="badge @(log.GpsStatus == "ON" ? "bg-success" : "bg-danger")">@log.GpsStatus</span>
+                        </td>
+                        <td>@(log.Latitude?.ToString() ?? "-")</td>
+                        <td>@(log.Longitude?.ToString() ?? "-")</td>
+                        <td>
+                            @if (log.GpsStatus == "ON" && log.Latitude != null && log.Longitude != null)
+                            {
+                                <a href="https://google.com/maps?q=@log.Latitude,@log.Longitude" target="_blank" class="btn btn-sm btn-outline-primary">Open in Map</a>
+                            }
+                            else
+                            {
+                                <span class="text-muted">Unavailable</span>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+}

@@ -1,0 +1,238 @@
+﻿@* FILE: Web/Views/Shared/_Layout.cshtml — REPLACE ENTIRE FILE *@
+@using Microsoft.AspNetCore.Http
+@inject IHttpContextAccessor HttpContextAccessor
+@{
+    var role = HttpContextAccessor.HttpContext?.Session.GetString("UserRole");
+    var fullName = HttpContextAccessor.HttpContext?.Session.GetString("FullName");
+    var currentAction = ViewContext.RouteData.Values["action"]?.ToString();
+    var currentController = ViewContext.RouteData.Values["controller"]?.ToString();
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Smart Attendance</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        :root {
+            --navy-dark: #0f172a;
+            --cyan-glow: #38bdf8;
+            --royal-blue: #2563eb;
+            --bg-slate: #f8fafc;
+        }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-slate);
+            color: #1e293b;
+            margin: 0;
+        }
+        .app-shell {
+            display: flex;
+            min-height: 100vh;
+        }
+        .sidebar {
+            width: 260px;
+            background: linear-gradient(180deg, #0f172a 0%, #111c3a 100%);
+            color: #f8fafc;
+            display: flex;
+            flex-direction: column;
+            flex-shrink: 0;
+            box-shadow: 4px 0 18px rgba(15, 23, 42, 0.12);
+        }
+        .sidebar-brand {
+            padding: 1.5rem 1.4rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            text-decoration: none;
+            color: #ffffff;
+        }
+        .sidebar-nav {
+            padding: 1.2rem 0.9rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .sidebar-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 0.72rem 1rem;
+            border-radius: 10px;
+            color: #94a3b8;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.93rem;
+            transition: all 0.2s ease;
+        }
+        .sidebar-link:hover {
+            background-color: rgba(56, 189, 248, 0.1);
+            color: #ffffff;
+        }
+        .sidebar-link.active {
+            background: linear-gradient(90deg, rgba(37, 99, 235, 0.9), rgba(56, 189, 248, 0.25));
+            color: #ffffff;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+        }
+        .sidebar-footer {
+            padding: 1rem 1.2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            background-color: rgba(0, 0, 0, 0.15);
+        }
+        .main-wrapper {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+        }
+        .topbar {
+            background-color: #ffffff;
+            border-bottom: 1px solid #e2e8f0;
+            padding: 0.9rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .content-area {
+            padding: 2rem;
+            flex-grow: 1;
+        }
+        .card {
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+            background-color: #ffffff;
+        }
+        .btn-primary {
+            background-color: var(--royal-blue);
+            border-color: var(--royal-blue);
+            border-radius: 8px;
+            font-weight: 500;
+        }
+        .btn-primary:hover {
+            background-color: #1d4ed8;
+        }
+        .form-control {
+            border-radius: 8px;
+            border: 1px solid #cbd5e1;
+            padding: 0.55rem 0.9rem;
+        }
+        .table {
+            background-color: #ffffff;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid #e2e8f0;
+        }
+        .table thead th {
+            background-color: #0f172a;
+            color: #f8fafc;
+            font-weight: 500;
+            font-size: 0.88rem;
+            border: none;
+            padding: 0.85rem 1rem;
+        }
+        .table tbody td {
+            padding: 0.85rem 1rem;
+            vertical-align: middle;
+        }
+    </style>
+</head>
+<body>
+    @if (!string.IsNullOrEmpty(role))
+    {
+        <div class="app-shell">
+            <aside class="sidebar">
+                <a class="sidebar-brand" asp-controller="Home" asp-action="Index">
+                    <div class="d-flex align-items-center justify-content-center rounded-3"
+                         style="width: 38px; height: 38px; background: rgba(56, 189, 248, 0.15); border: 1px solid rgba(56, 189, 248, 0.4);">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" fill="#38bdf8"/>
+                            <circle cx="12" cy="9" r="3" fill="#0f172a"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="fw-bold" style="font-size: 1.05rem; line-height: 1.2;">Smart<span style="color:#38bdf8;">Attendance</span></div>
+                        <div style="font-size: 0.72rem; color: #94a3b8;">Workforce & GPS Suite</div>
+                    </div>
+                </a>
+
+                <nav class="sidebar-nav">
+                    <a class="sidebar-link @(currentController == "Home" ? "active" : "")" asp-controller="Home" asp-action="Index">
+                        <span>📊</span> <span>Dashboard</span>
+                    </a>
+
+                    @if (role == "ADMIN")
+                    {
+                        <a class="sidebar-link @(currentController == "Employees" && currentAction == "Index" ? "active" : "")" asp-controller="Employees" asp-action="Index">
+                            <span>👥</span> <span>Employees</span>
+                        </a>
+                        <a class="sidebar-link @(currentController == "Employees" && currentAction == "Create" ? "active" : "")" asp-controller="Employees" asp-action="Create">
+                            <span>➕</span> <span>Add Employee</span>
+                        </a>
+                        <a class="sidebar-link @(currentAction == "Location" ? "active" : "")" asp-controller="Reports" asp-action="Location">
+                            <span>📍</span> <span>Live Location</span>
+                        </a>
+                    }
+
+                    <a class="sidebar-link @(currentAction == "Images" ? "active" : "")" asp-controller="Reports" asp-action="Images">
+                        <span>📸</span> <span>Captured Photos</span>
+                    </a>
+                    <a class="sidebar-link @(currentAction == "Attendance" ? "active" : "")" asp-controller="Reports" asp-action="Attendance">
+                        <span>📅</span> <span>Attendance Sheet</span>
+                    </a>
+                    <a class="sidebar-link @(currentAction == "Salary" ? "active" : "")" asp-controller="Reports" asp-action="Salary">
+                        <span>💰</span> <span>Payroll / Salary</span>
+                    </a>
+                </nav>
+
+                <div class="sidebar-footer">
+                    <div class="d-flex align-items-center justify-content-between">
+                        <div>
+                            <div class="fw-semibold small text-white">@fullName</div>
+                            <span class="badge" style="background-color: rgba(56,189,248,0.2); color: #38bdf8; font-size: 0.7rem;">@role</span>
+                        </div>
+                        <a asp-controller="Account" asp-action="Logout" class="btn btn-sm btn-outline-light" title="Logout">⏻</a>
+                    </div>
+                </div>
+            </aside>
+
+            <div class="main-wrapper">
+                <header class="topbar">
+                    <h5 class="mb-0 fw-bold text-dark">@ViewData["Title"]</h5>
+
+                    <div class="dropdown">
+                        <button class="btn btn-light border rounded-circle d-flex align-items-center justify-content-center"
+                                style="width: 38px; height: 38px;" type="button" data-bs-toggle="dropdown" aria-expanded="false" title="More Options">
+                            <span style="font-size: 1.2rem; line-height: 1; font-weight: bold;">⋮</span>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0">
+                            <li><h6 class="dropdown-header">Signed in as @fullName (@role)</h6></li>
+                            <li><a class="dropdown-item" asp-controller="Home" asp-action="Index">Dashboard Overview</a></li>
+                            <li><a class="dropdown-item" asp-controller="Reports" asp-action="Attendance">Monthly Attendance</a></li>
+                            <li><a class="dropdown-item" asp-controller="Reports" asp-action="Salary">Salary Calculator</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item text-danger fw-semibold" asp-controller="Account" asp-action="Logout">Sign Out</a></li>
+                        </ul>
+                    </div>
+                </header>
+
+                <main class="content-area">
+                    @RenderBody()
+                </main>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="container">
+            @RenderBody()
+        </div>
+    }
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
